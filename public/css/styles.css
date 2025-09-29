@@ -1,0 +1,197 @@
+/* General Styles */
+body {
+    background-color: #121212 !important;
+    color: #FFFFFF !important;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar Styles */
+.navbar {
+    background: linear-gradient(to bottom, #1a1a1a, #121212);
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.navbar a.navbar-brand {
+    color: #FFFFFF !important; /* White brand text */
+    font-weight: bold;
+    text-decoration: none !important;
+    font-size: 2.5em; /* Adjusted font size for larger text */
+}
+
+.navbar a.navbar-brand:hover {
+    color: #B3B3B3 !important; /* Slightly lighter text on hover */
+}
+
+/* Buttons */
+.custom-button {
+    font-size: 16px; /* Or any size you prefer */
+    background-color: #e32f2f !important;
+    color: #FFFFFF !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    text-align: center;
+}
+
+.custom-button:hover {
+    background-color: #a32020 !important; /* Brighter red for hover */
+    color: #FFFFFF !important;
+}
+
+.edit-button,
+.delete-button {
+    padding: 6px 12px; /* Consistent padding */
+    text-align: center;
+    border-radius: 4px;
+    font-size: 14px; /* Adjusted font size */
+}
+
+.edit-button {
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+}
+
+.edit-button:hover {
+    background-color: #5a6268;
+}
+
+.delete-button {
+    background-color: #e32f2f;
+    color: #ffffff;
+    border: none;
+}
+
+.delete-button:hover {
+    background-color: #a32020;
+}
+
+/* Table */
+.table {
+    background-color: #181818 !important;
+    color: #FFFFFF !important;
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.table th {
+    background-color: #282828 !important;
+    color: #e32f2f !important;
+    border-bottom: 2px solid #e32f2f;
+    padding: 15px 10px; /* Add padding for spacing */
+    text-align: left; /* Align text to the left */
+}
+
+/* Adjust spacing for the table rows */
+.table td {
+    background-color: #181818 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #282828;
+    padding: 10px 10px; /* Add padding for better alignment */
+}
+
+/* Adjust the spacing below the table */
+.table + .custom-button {
+    margin-top: 20px; /* Space between the table and the "Add New Group" button */
+}
+
+
+
+.table tr:nth-child(even) td {
+    background-color: #202020 !important;
+}
+
+/* Search Form */
+
+/* Search Bar */
+.search-bar {
+    padding: 10px;
+    width: 200px; /* Match the width of the button */
+    border: 1px solid #ccc;
+    border-radius: 50px; /* Rounded corners to match button */
+    text-align: center; /* Align text to the center */
+}
+
+.search-group {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between input and button */
+}
+
+/* General container styling for content alignment */
+.content-container {
+    max-width: 1200px; /* Set a max width for the content */
+    margin: 0 auto; /* Center the content on the page */
+    padding: 20px; /* Add padding for spacing */
+}
+
+/* Search Form */
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+
+/* For larger labels */
+.form-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* For input and textarea styling */
+.form-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+}
+
+/* Make inputs and textarea the same size */
+.input-large {
+    width: 50%; /* Adjust the percentage as needed */
+    max-width: 600px; /* Optional: Cap the maximum width */
+}
+
+/* For the button group alignment */
+.button-group {
+    display: flex;
+    gap: 16px; /* Space between buttons */
+    justify-content: center; /* Center the buttons horizontally */
+    margin-top: 16px;
+}
+
+.button-container {
+    display: flex;
+    gap: 10px; /* Add space between the buttons */
+    margin-top: 5px; /* Add spacing above the buttons */
+    flex-wrap: wrap; /* Allows wrapping if necessary */
+}
+
+.form-note {
+    display: block;
+    font-size: 1rem;
+    color: #888888; /* Light gray text */
+    margin-top: 5px;
+}
+
+.form-label {
+    margin-top: 15px; /* Adds space above the next label */
+}
+
+.form-input {
+    margin-bottom: 0
+    ; /* Remove bottom margin from the input box */
+}

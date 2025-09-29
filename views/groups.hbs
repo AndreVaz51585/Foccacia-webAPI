@@ -1,0 +1,32 @@
+<h1>Groups</h1>
+
+<!-- Display Existing Groups -->
+{{#if groups}}
+    <ul>
+        {{#each groups}}
+            <li>
+                <strong>{{name}}</strong>: {{description}}
+                <form method="POST" action="/groups/{{id}}?_method=DELETE" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+                <a href="/groups/{{id}}/edit" class="btn btn-secondary btn-sm">Edit</a>
+            </li>
+        {{/each}}
+    </ul>
+{{else}}
+    <p>No groups available.</p>
+{{/if}}
+
+<!-- Add New Group -->
+<h2>Add Group</h2>
+<form method="POST" action="/groups">
+    <div class="mb-3">
+        <label for="groupName" class="form-label">Group Name</label>
+        <input type="text" class="form-control" id="groupName" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="groupDescription" class="form-label">Description</label>
+        <textarea class="form-control" id="groupDescription" name="description" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Group</button>
+</form>

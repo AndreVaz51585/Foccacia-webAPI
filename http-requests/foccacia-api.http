@@ -1,0 +1,98 @@
+
+@prefix = http://localhost:1224/api
+@tokenUser1 = c176eafd-25eb-45d3-a8cb-7218f3d63b3b
+@tokenUser2 = 3efa8c5d-a9f4-4d71-be2d-8d9347e540c0
+@tokenUserES0 = ef604e80-a351-4d13-b78f-c888f3e63b60
+@tokenUserES1 = ef604e80-a351-4d13-b78f-c888f3e63b61
+@tokenUserNonExisting = 3efa8c5d-a9f4-4d71-be2d-8d9347e540c1
+
+
+@token = {{tokenUserES0}}
+
+
+#### 1. Listar Todos os Grupos ------------------------------------   FUNCIONA    
+GET {{prefix}}/groups
+Authorization: Basic {{token}}
+
+
+
+#### 2. Obter Detalhes de um Grupo ------------------------------------   FUNCIONA 
+GET {{prefix}}/groups/rrr
+Authorization: Basic {{token}}
+
+
+#### 3. Criar Novo Grupo ------------------------------------   FUNCIONA                 
+POST {{prefix}}/groups/form-create
+Authorization: Basic {{token}}
+Content-Type: application/json
+
+{
+    "id": "rrr2",
+    "name": "NOV222wwww",
+    "description": "Descrição do grupo"
+}
+
+
+#### 4. Remover um Grupo ------------------------------------   FUNCIONA              
+DELETE {{prefix}}/groups/mags/delete
+Authorization: Basic {{token}}
+
+
+
+#### 5. Editar um Grupo ------------------------------------   NÃO FUNCIONA                     
+PUT {{prefix}}/groups/rrr/form-edit
+Authorization: Basic {{token}}
+Content-Type: application/json
+
+{
+    "name": "Novoooooooooooo",
+    "description": "Nova Descrição"
+}
+
+
+
+#### 6. Adicionar uma Equipa a um Grupo ------------------------------------   FUNCIONA
+POST {{prefix}}/groups/rrr/add-team
+Authorization: Basic {{token}}
+Content-Type: application/json
+
+{
+    "idTeam": 211,
+    "idLeague": 94,
+    "season": 2021
+}
+
+
+
+#### 7. Remover uma Equipa de um Grupo     ------------------------------------   NÃO FUNCIONA            
+POST {{prefix}}/groups/rrr/remove-team
+Authorization: Basic {{token}}
+Content-Type: application/json
+
+{
+    "teamName" : "Benfica"
+}
+
+
+### 8. Create User ------------------------------------   FUNCIONA
+PUT {{prefix}}/users
+Content-Type: application/json
+
+{
+    "username": "UserXXX",
+    "email": "userXXX@example.com",
+    "password": "passwordXXX"
+    
+}
+
+
+### GET ALL USERS -> TESTE
+GET http://localhost:9200/users/_search
+
+
+### DELETE USER -> TESTE
+DELETE  http://localhost:9200/users/_doc/5/?refresh=wait_for
+
+
+
+

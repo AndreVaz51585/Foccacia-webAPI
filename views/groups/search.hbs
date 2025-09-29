@@ -1,0 +1,13 @@
+<main class="content-container">
+    <h1>Search Results</h1>
+
+    <ul>
+        {{#each groups}}
+        <li>
+            <a href="/groups/{{this.id}}">{{this.name}}</a>: {{this.description}}
+        </li>
+        {{/each}}
+    </ul>
+
+    <a href="/groups" class="custom-button">Back to Groups</a>
+</main>

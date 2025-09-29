@@ -1,0 +1,78 @@
+{{!-- <main class="content-container">
+    <h1>Create New Group</h1>
+    <form action="/groups" method="POST">
+        <div class="form-group">
+            <label for="groupId" class="form-label">Group ID:</label>
+            <input 
+                type="text" 
+                id="groupId" 
+                name="id" 
+                placeholder="Enter Group ID" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <div class="form-group">
+            <label for="groupName" class="form-label">Group Name:</label>
+            <input 
+                type="text" 
+                id="groupName" 
+                name="name" 
+                placeholder="Enter Group Name" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <div class="form-group">
+            <label for="groupDescription" class="form-label">Description:</label>
+            <textarea 
+                id="groupDescription" 
+                name="description" 
+                placeholder="Enter Group Description" 
+                class="form-input input-large" 
+                required></textarea>
+        </div>
+        <div class="button-container">
+            <a href="/groups" class="custom-button">Back to Groups</a>
+            <button type="submit" class="custom-button">Create Group</button>
+        </div>
+    </form>
+</main> --}}
+
+<main class="content-container">
+    <h1>Create New Group</h1>
+    <form action="/groups" method="POST">
+        <div class="form-group">
+            <label for="groupId" class="form-label">Group ID:</label>
+            <input 
+                type="text" 
+                id="groupId" 
+                name="id" 
+                placeholder="Enter Group ID" 
+                class="form-input input-large" 
+                required>
+            <small class="form-note">Group ID must be unique and cannot be changed later.</small>
+        </div>
+        <div class="form-group">
+            <label for="groupName" class="form-label">Group Name:</label>
+            <input 
+                type="text" 
+                id="groupName" 
+                name="name" 
+                placeholder="Enter Group Name" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <div class="form-group">
+            <label for="groupDescription" class="form-label">Description:</label>
+            <textarea 
+                id="groupDescription" 
+                name="description" 
+                placeholder="Enter Group Description" 
+                class="form-input input-large" 
+                required></textarea>
+        </div>
+        <div class="button-container">
+            <a href="/groups" class="custom-button">Back to Groups</a>
+            <button type="submit" class="custom-button">Create Group</button>
+        </div>
+    </form>
+</main>

@@ -1,0 +1,95 @@
+
+@prefix = http://localhost:9200
+
+
+###--------------- index operations
+
+###GET
+GET {{prefix}}
+
+###
+PUT {{prefix}}/groups
+
+###
+DELETE {{prefix}}/groups
+
+###---------------
+
+### Create documente using POST
+POST {{prefix}}/groups/_doc/
+Content-Type: application/json
+
+{ 
+    "userID" : "0",
+    "name" : "NANANNAN",
+    "description" : "nn"
+   
+}
+
+
+### Get all index documents
+GET {{prefix}}/groups/_search
+
+### Get a documents
+GET {{prefix}}/groups/_doc/slb
+
+### Get all index documents (DELETE {{prefix}}/groups/_doc/:id)
+DELETE {{prefix}}/groups/_doc/0
+
+
+### Create/Change  documente using PUT (PUT {{prefix}}/groups/_doc/:id)
+PUT {{prefix}}/groups/_doc/0
+Content-Type: application/json
+
+{ 
+    "userID" : "0",
+    "name" : "NAA",
+    "description" : "newDescription"
+   
+}
+
+### Change documente using PUT (PUT {{prefix}}/groups/_doc/:id)
+PUT {{prefix}}/groups/_doc/slb
+Content-Type: application/json
+
+{ 
+    "name" : "NAAAMEEE"
+   
+}
+
+############################################################
+
+###
+POST http://localhost:9200/users/_doc
+Content-Type: application/json
+
+{
+    "username": "User3",
+    "email": "user3@domain.com",
+    "password": "Pass3",
+    "token": "ef604e80-a351-4d13-b78f-c888f3e63b63"
+}
+
+
+### GET USERSachi
+GET http://localhost:9200/users/_search
+
+
+###
+POST http://localhost:9200/users/_doc/3
+Content-Type: application/json
+
+{
+    "username": "User1",
+    "email": "User1@slb.pt",
+    "password": "Pass1",
+    "token": "ef604e80-a351-4d13-b78f-c888f3e63b61"
+}
+
+###
+curl -X GET "http://localhost:9200/users/_search?q=username:User0" -H "Content-Type: application/json"
+
+
+###
+DELETE  http://localhost:9200/users/_doc/qAnlNpQBTNNpsJQjNCV1/?refresh=wait_for
+

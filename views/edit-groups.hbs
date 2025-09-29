@@ -1,0 +1,12 @@
+<h1>Edit Group</h1>
+<form method="POST" action="/groups/{{group.id}}?_method=PUT">
+    <div class="mb-3">
+        <label for="groupName" class="form-label">Group Name</label>
+        <input type="text" class="form-control" id="groupName" name="name" value="{{group.name}}" required>
+    </div>
+    <div class="mb-3">
+        <label for="groupDescription" class="form-label">Description</label>
+        <textarea class="form-control" id="groupDescription" name="description" required>{{group.description}}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

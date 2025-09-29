@@ -1,0 +1,135 @@
+<main class="content-container">
+    <h1>Edit Group: {{group.name}}</h1>
+
+    <form action="/groups/{{group.id}}" method="POST">
+        <div class="form-group">
+            <label for="groupName" class="form-label">Group Name:</label>
+            <input 
+                type="text" 
+                id="groupName" 
+                name="name" 
+                value="{{group.name}}" 
+                class="form-input input-large">
+        </div>
+        <div class="form-group">
+            <label for="groupDescription" class="form-label">Description:</label>
+            <textarea 
+                id="groupDescription" 
+                name="description" 
+                class="form-input input-large">{{group.description}}</textarea>
+        </div>
+        <div class="button-container">
+            <a href="/groups" class="custom-button">Back to Groups</a>
+            <button type="submit" class="custom-button">Update Group</button>
+        </div>
+    </form>
+
+    <h2>Teams in this Group</h2>
+    <ul>
+        {{#each group.teams}}
+        <li>
+            {{this.name}} ({{this.league}}, {{this.season}})
+            <form action="/groups/{{../group.id}}/remove-team" method="POST" style="display:inline;">
+
+                <input type="hidden" name="teamId" value="{{this.idTeam}}">
+                <input type="hidden" name="leagueId" value="{{this.leagueId}}">
+                <input type="hidden" name="season" value="{{this.season}}">
+                <input type="hidden" name="groupId" value="{{../group.id}}">
+                <input type="hidden" name="teamName" value="{{this.name}}">
+
+                <button type="submit" class="custom-button">Remove</button>
+            </form>
+        </li>
+        {{else}}
+        <li>No teams added to this group yet.</li>
+        {{/each}}
+    </ul>
+
+<h3>Add Team to Group</h3>
+
+<!-- Campo de pesquisa -->
+
+    <form action="/groups/{{group.id}}/search-teams" method="POST" class="form-group">
+        <div class="form-group">
+            <label for="teamName" class="form-label">Team Name:</label>
+            <input 
+                type="text" 
+                id="teamName" 
+                name="teamName" 
+                placeholder="Enter Team Name..." 
+                class="form-input" 
+                required>
+        </div>
+        <div class="form-group">
+            <label for="season" class="form-label">Season:</label>
+            <input 
+                type="text" 
+                id="season" 
+                name="season" 
+                placeholder="Enter Season (ex: 2022)" 
+                class="form-input">
+        </div>
+        <div class="form-group">
+            <button type="submit" class="custom-button">Search</button>
+        </div>
+    </form>
+
+
+<!-- Exibição dos resultados -->
+<h4>Teams Found</h4>
+<ul>
+    {{#if searchResults}}
+        {{#each searchResults}}
+        <li>
+            {{this.name}} ({{this.stadium}})({{this.id}})
+            <form action="/groups/{{../group.id}}/search-teams" method="POST" style="display:inline;">
+                
+                <input type="hidden" name="teamName" value="{{this.name}}">
+                <input type="hidden" name="stadium" value="{{this.stadium}}">
+                <input type="hidden" name="teamId" value="{{this.id}}">
+                <button type="submit" class="custom-button">Add</button>
+            </form>
+        </li>
+        {{/each}}
+    {{else}}
+        <li>No teams found for the search query.</li>
+    {{/if}}
+</ul>
+
+
+
+    <form action="/groups/{{group.id}}/add-team" method="POST" class="form-group">
+        <div class="form-group"> <!-- TEAM ID -->
+            <label for="teamId" class="form-label">Team ID:</label>
+            <input 
+                type="text" 
+                id="teamId" 
+                name="teamId" 
+                placeholder="Enter Team ID" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <div class="form-group"> <!-- LEAGUE ID -->
+            <label for="leagueId" class="form-label">League ID:</label>
+            <input 
+                type="text" 
+                id="leagueId" 
+                name="leagueId" 
+                placeholder="Enter League ID" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <div class="form-group"> <!-- SESSON -->
+            <label for="season" class="form-label">Season:</label>
+            <input 
+                type="text" 
+                id="season" 
+                name="season" 
+                placeholder="Enter Season (e.g., 2022)" 
+                class="form-input input-large" 
+                required>
+        </div>
+        <button type="submit" class="custom-button">Add Team</button>
+    </form>
+
+</main>

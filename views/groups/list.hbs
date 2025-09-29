@@ -1,0 +1,61 @@
+<main class="content-container">
+    <header>
+        <h1>Groups</h1>
+        <!-- Logout Button -->
+        <form action="/logout" method="POST" style="display: inline; float: right;">
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </header>
+
+    <!-- Search Form -->
+    <form action="/groups/search" method="GET" class="search-form">
+        <div class="search-group">
+            <input type="text" name="query" placeholder="Search groups by name..." class="search-bar">
+            <button type="submit" class="custom-button">Search Groups</button>
+        </div>
+    </form>
+
+    <!-- Group List -->
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each groups}}
+            <tr>
+                <td>{{this.name}}</td>
+                <td>{{this.description}}</td>
+                <td>
+                    <a href="/groups/{{this.id}}" class="custom-button">View Details</a>
+                    <a href="/groups/{{this.id}}/form-edit" class="edit-button">Edit</a>
+                    <form method="POST" action="/groups/{{this.id}}/delete" style="display:inline;">
+                        <button type="submit" class="delete-button">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <a href="/groups/form-create" class="custom-button">Add New Group</a>
+</main>
+
+<style>
+    .logout-button {
+        background-color: #ff5e5e;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .logout-button:hover {
+        background-color: #ff3c3c;
+    }
+</style>
